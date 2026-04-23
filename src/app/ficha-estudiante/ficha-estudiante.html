@@ -1,0 +1,49 @@
+<h2>Ficha de Estudiante  Unipaz</h2>
+<div><input placeholder="Nombre" [(ngModel)]="nombre"></div>
+
+<div>Codigo estudiantil: <input type="number" placeholder="Código" [(ngModel)]="codigo"></div>
+
+<select [(ngModel)]="programa">
+  <option value="">Programa</option>
+  <option>PBC</option>
+  <option>Ing. en Sistemas</option>
+  <option>Ingenieria Ambiental</option>
+  <option>Derecho</option>
+</select>
+
+<div>Semestre que cursa: <input type="range" min="1" max="10" [(ngModel)]="semestre">{{ semestre }}</div>
+
+<div>Ingresa tu correo electrónico unipaz: <input type="email" placeholder="Correo" [(ngModel)]="correo"></div>
+
+<label> ¿tiene beca de Icetex?
+  <input type="checkbox" [(ngModel)]="tieneBeca">
+  
+</label>
+
+<div>Selecciona tu Color favorito: <input type="color" [(ngModel)]="colorFavorito"></div>
+@if (nombre) { 
+  <h3>Vista previa</h3>
+
+  <p>Hola {{ nombre }}, estudiante de {{ programa }} - Unipaz</p>
+
+  <div [style.backgroundColor]="colorFavorito">
+    Color favorito
+  </div>
+
+  <div [class.semestre-avanzado]="semestre >= 7">
+    Semestre: {{ semestre }}
+  </div>
+  <button [disabled]="!nombre || !correo" (click)="guardar()">
+      Guardar
+    </button>
+    
+    <button (click)="limpiar()">
+      Limpiar
+    </button>
+    <p>Guardados: {{ guardados() }}</p>
+  <p>Estado: {{ estado() }}</p>
+  <p>Correo válido: {{ correoValido() ? '✓' : '✗' }}</p>
+
+  <p>Bienvenido {{ nombre }}</p>
+    }
+  <p>Hecho por Danny Chacon</p>
